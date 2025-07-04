@@ -24,10 +24,10 @@ build
 coverage
 
 # Editor
-.vscode
 .histor
 
 # Package
 package-lock.json
 pnpm-lock.yaml
 bun.lock
+config.bat

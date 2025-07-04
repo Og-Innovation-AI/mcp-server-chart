@@ -1,6 +1,6 @@
 {
   "name": "@antv/mcp-server-chart",
-  "description": "A Model Context Protocol server for generating charts using AntV, This is a TypeScript-based MCP server that provides chart generation capabilities. It allows you to create various types of charts through MCP tools.",
+  "description": "A Model Context Protocol server for generating charts using AntV. This is a TypeScript-based MCP server that provides chart generation capabilities. It allows you to create various types of charts through MCP tools.",
   "version": "0.7.1",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -9,9 +9,9 @@
   },
   "scripts": {
     "prebuild": "rm -rf build/*",
-    "build": "tsc && tsc-alias -p tsconfig.json",
+    "build": "node init && tsc && tsc-alias -p tsconfig.json",
     "postbuild": "chmod +x build/index.js",
-    "start": "npx @modelcontextprotocol/inspector node build/index.js",
+    "start": "node init && npx @modelcontextprotocol/inspector node build/index.js",
     "prepare": "husky && npm run build",
     "prepublishOnly": "npm run build",
     "test": "vitest"
@@ -30,8 +30,17 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "files": ["build"],
-  "keywords": ["antv", "mcp", "data-visualization", "chart", "graph", "map"],
+  "files": [
+    "build"
+  ],
+  "keywords": [
+    "antv",
+    "mcp",
+    "data-visualization",
+    "chart",
+    "graph",
+    "map"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/antvis/mcp-server-chart"
@@ -43,6 +52,8 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.11.4",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
     "zod": "^3.25.16",
     "zod-to-json-schema": "^3.24.5"
   },
